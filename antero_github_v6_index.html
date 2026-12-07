@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Essencial -->
+  <title>Antero | Registro de Marcas, Sites e Landing Pages e Internacionalizacao</title>
+  <meta name="description" content="Especialista em registro de marcas no INPI com pacotes que incluem landing page gratis, automacao de atendimento via sites para a escala 5x2 (LGPD e normas trabalhistas) e internacionalizacao Brasil e Mercosul." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Antero | Registro de Marcas, Sites e Landing Pages e Internacionalizacao" />
+  <meta property="og:description" content="Proteja sua marca no INPI, receba landing page gratis nos pacotes de marca, automatize atendimentos via site na escala 5x2 com LGPD e escale para o Mercosul." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Paleta de Cores Extraida da Logo Oficial Antero -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            antero: {
+              teal: '#0D8CA3',
+              tealDark: '#096E81',
+              tealSoft: '#E6F5F8',
+              dark: '#0A0F14',
+              darkCard: '#121A22',
+              surface: '#F8FAFC',
+              muted: '#64748B',
+            }
+          },
+          boxShadow: {
+            'soft': '0 12px 36px -12px rgba(10, 15, 20, 0.08)',
+            'teal': '0 10px 25px -5px rgba(13, 140, 163, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .texto-justificado {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Animacao suave de entrada ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Acordeao suave do FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Toast de feedback */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-antero-surface text-antero-dark font-sans antialiased selection:bg-antero-teal/20 selection:text-antero-dark">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER / NAVEGACAO FIXA COM LOGO OFICIAL (.JFIF) + ABA CRM         -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Logo Oficial Antero (.jfif) -->
+        <a href="#" onclick="switchView('site')" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal rounded-lg shrink-0" aria-label="Antero Consultoria - Inicio">
+          <img
+            id="brand-logo-header"
+            src="Logo - Antero Consultoria de Aceleracao e Internacionalizacao de Marcas.jfif"
+            alt="Antero - Consultoria de Aceleracao e Internacionalizacao de Marcas"
+            class="h-12 sm:h-14 w-auto object-contain"
+            onerror="handleLogoError(this, 'logo-fallback-header')"
+          />
+          <div id="logo-fallback-header" class="hidden flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-lg bg-antero-dark flex items-center justify-center">
+              <span class="font-display font-extrabold text-xl text-antero-teal">A</span>
+            </div>
+            <div class="leading-tight">
+              <span class="font-display font-extrabold text-lg text-antero-dark block">Antero</span>
+              <span class="text-[9px] font-semibold uppercase tracking-wider text-antero-muted block">Aceleracao e Internacionalizacao</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Navegacao Principal -->
+        <nav class="hidden xl:flex items-center gap-6" aria-label="Navegacao Principal">
+          <a href="#solucoes" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Solucoes</a>
+          <a href="#sites-landpages" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Sites e LP Gratis</a>
+          <a href="#escala-5x2" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Escala 5x2 e Web</a>
+          <a href="#projetos-criados" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Projetos Criados</a>
+          <a href="#metodo" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Como Funciona</a>
+          <a href="#resultados" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Satisfacao</a>
+          <a href="#faq" onclick="switchView('site')" class="text-sm font-medium text-slate-600 hover:text-antero-teal transition-colors">Duvidas</a>
+        </nav>
+
+        <!-- Acoes do Header: Aba CRM Restrita + CTA Principal -->
+        <div class="hidden md:flex items-center gap-3">
+          <button
+            id="btn-toggle-crm"
+            type="button"
+            onclick="requestAdminAccess()"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-all"
+            title="Acesso restrito ao administrador para a Aba de Agendamentos"
+          >
+            <i data-lucide="lock" class="w-4 h-4 text-antero-teal"></i>
+            <span id="crm-btn-label">Aba Agendamentos</span>
+            <span id="header-badge-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-antero-teal text-white text-[11px] font-bold">0</span>
+          </button>
+
+          <a
+            href="#agendar"
+            onclick="switchView('site')"
+            class="inline-flex items-center gap-2 bg-antero-teal hover:bg-antero-tealDark text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-all shadow-teal hover:-translate-y-0.5"
+          >
+            <span>1a Consultoria Gratis</span>
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Botao Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+          <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-4 pb-6 space-y-2 shadow-lg">
+      <a href="#solucoes" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Solucoes</a>
+      <a href="#sites-landpages" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Sites e LP Gratis</a>
+      <a href="#escala-5x2" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Escala 5x2 e Web</a>
+      <a href="#projetos-criados" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Projetos Criados</a>
+      <a href="#metodo" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Como Funciona</a>
+      <a href="#resultados" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Satisfacao</a>
+      <a href="#faq" onclick="switchView('site')" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Duvidas</a>
+      <div class="pt-3 border-t border-slate-100 space-y-2.5">
+        <button type="button" onclick="requestAdminAccess(); closeMobileMenu();" class="w-full inline-flex justify-center items-center gap-2 border border-slate-300 bg-slate-50 text-slate-800 font-semibold text-sm px-4 py-3 rounded-lg">
+          <i data-lucide="lock" class="w-4 h-4 text-antero-teal"></i>
+          <span id="mobile-crm-label">Aba de Agendamentos (Admin)</span>
+        </button>
+        <a href="#agendar" onclick="switchView('site')" class="mobile-link w-full inline-flex justify-center items-center gap-2 bg-antero-teal hover:bg-antero-tealDark text-white font-semibold text-base px-5 py-3 rounded-lg">
+          <span>Agendar 1a Consultoria Gratis</span>
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VISAO 1: LANDING PAGE INSTITUCIONAL E DE CONVERSAO                    -->
+  <!-- ===================================================================== -->
+  <main id="view-site">
+
+    <!-- 2. HERO SECTION (DOBRA PRINCIPAL) -->
+    <section class="relative bg-antero-dark pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-antero-teal/20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-antero-teal/10 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Copy Principal -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-antero-teal/15 border border-antero-teal/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase mb-6">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              Marcas INPI + LP Gratis, Automacao Web na Escala 5x2 e LGPD
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-white leading-[1.1] tracking-tight mb-6">
+              Proteja sua marca hoje, <span class="text-antero-teal">ganhe sua landing page</span> e escale sem fronteiras.
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8 texto-justificado">
+              Registre sua marca no INPI com pacotes que incluem <strong>landing page gratis</strong>, conte com criacao de <strong>sites e landing pages personalizadas para todos os nichos</strong> e use a <strong>automacao de atendimentos via site como saida para a regulamentacao da escala 5x2</strong>, gerando economia real para a empresa dentro da <strong>LGPD e das normas trabalhistas</strong>.
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#sites-landpages" class="inline-flex justify-center items-center gap-2.5 bg-antero-teal hover:bg-antero-tealDark text-white font-bold text-base px-7 py-4 rounded-xl transition-all shadow-teal hover:-translate-y-0.5">
+                <i data-lucide="gift" class="w-5 h-5"></i>
+                <span>Pacote Marca + Landing Page Gratis</span>
+              </a>
+              <a
+                href="https://wa.me/558592550496?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Antero%20Consultoria%20sobre%20prote%C3%A7%C3%A3o%2C%20landing%20page%20gr%C3%A1tis%20e%20automa%C3%A7%C3%A3o%20na%20escala%205x2."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex justify-center items-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-semibold text-base px-7 py-4 rounded-xl transition-all"
+              >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Falar no WhatsApp</span>
+              </a>
+            </div>
+
+            <!-- Selos de confianca -->
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-antero-teal"></i>
+                Landing page gratis nos pacotes de marca
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-antero-teal"></i>
+                Economia real na escala 5x2 com LGPD e normas trabalhistas
+              </span>
+            </div>
+          </div>
+
+          <!-- Elemento Visual de Apoio -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-antero-darkCard p-2 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80"
+                alt="Reuniao estrategica de registro de marcas, automacao de atendimento via site e internacionalizacao"
+                class="w-full h-[360px] sm:h-[420px] object-cover rounded-xl opacity-90"
+              />
+              <div class="absolute bottom-5 left-5 right-5 bg-antero-dark/90 backdrop-blur-md border border-white/15 rounded-xl p-4 sm:p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 texto-justificado">
+                  <div class="w-11 h-11 rounded-lg bg-antero-teal/20 border border-antero-teal/40 flex items-center justify-center shrink-0">
+                    <i data-lucide="globe-2" class="w-6 h-6 text-cyan-300"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Marca, Site e Escala 5x2</p>
+                    <p class="text-sm sm:text-base font-bold text-white">Registro INPI + LP Gratis no Pacote</p>
+                  </div>
+                </div>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-md bg-antero-teal/25 text-cyan-300 text-xs font-bold shrink-0">
+                  LP Gratis
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROVA SOCIAL / AUTORIDADE -->
+    <section class="bg-white border-b border-slate-200/80 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80">
+          <div class="pt-4 lg:pt-0 lg:pr-6 texto-justificado">
+            <p class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark">10 Anos</p>
+            <p class="text-sm text-antero-muted mt-1">De exclusividade garantida apos concessao no INPI</p>
+          </div>
+          <div class="pt-4 lg:pt-0 lg:px-6 texto-justificado">
+            <p class="font-display font-extrabold text-3xl sm:text-4xl text-antero-teal">LP Gratis</p>
+            <p class="text-sm text-antero-muted mt-1">Entrega de landing page inclusa nos pacotes de marca</p>
+          </div>
+          <div class="pt-4 lg:pt-0 lg:px-6 texto-justificado">
+            <p class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark">Escala 5x2</p>
+            <p class="text-sm text-antero-muted mt-1">Automacao de atendimento via site e economia real</p>
+          </div>
+          <div class="pt-4 lg:pt-0 lg:pl-6 texto-justificado">
+            <p class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark">LGPD e CLT</p>
+            <p class="text-sm text-antero-muted mt-1">Conformidade com protecao de dados e normas trabalhistas</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ESPECIALIDADE EM SITES, LANDING PAGES E PACOTE MARCA + LP GRATIS -->
+    <section id="sites-landpages" class="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 reveal texto-justificado">
+            <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Especialidade em Sites, Landing Pages e Marcas</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+              Pacotes de Registro de Marca com Landing Page Gratis e Criacao Web Personalizada para Todos os Nichos
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed mt-4 texto-justificado">
+              Na <strong>Antero Consultoria</strong>, reunimos protecao de marca no INPI com experiencia pratica na criacao de <strong>sites e landing pages personalizadas para todos os nichos de mercado</strong>. Alem de projetos web sob medida, oferecemos <strong>pacotes de registro de marca com entrega de landing page gratis</strong> para que sua empresa tenha presenca digital desde o comeco.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mt-8">
+              <div class="p-5 rounded-xl bg-antero-surface border border-slate-200/80 texto-justificado">
+                <div class="flex items-center gap-2.5 text-antero-teal font-bold text-sm mb-2">
+                  <i data-lucide="gift" class="w-4 h-4"></i>
+                  <span>Pacote Marca + Landing Page Gratis</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+                  Contrate nossos pacotes de registro de marca e receba uma <strong>landing page profissional gratis</strong> estruturada para apresentar sua marca, gerar contatos e direcionar ao WhatsApp.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl bg-antero-surface border border-slate-200/80 texto-justificado">
+                <div class="flex items-center gap-2.5 text-antero-teal font-bold text-sm mb-2">
+                  <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                  <span>Especialista em Todos os Nichos</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+                  Sites e landing pages adaptados a qualquer segmento: clinicas odontologicas e de estetica, escritorios, comercio, industria, servicos, barbearias, grupos esportivos e B2B.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 reveal texto-justificado">
+            <div class="bg-antero-dark text-white rounded-2xl p-8 shadow-xl border border-slate-800">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-antero-teal/20 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
+                Vantagem Exclusiva
+              </span>
+              <h3 class="font-display font-extrabold text-2xl mb-3">
+                Registro de Marca + Landing Page Gratis
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6 texto-justificado">
+                Proteja juridicamente o nome e a identidade da sua marca enquanto coloca no ar uma landing page responsiva e alinhada ao seu negocio, sem custo extra pela pagina no pacote selecionado.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-200 mb-7">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-300 shrink-0 mt-0.5"></i>
+                  <span class="texto-justificado">Busca, estrategia de classe e acompanhamento de registro de marca</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-300 shrink-0 mt-0.5"></i>
+                  <span class="texto-justificado">Entrega de landing page personalizada gratis no pacote de marca</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-300 shrink-0 mt-0.5"></i>
+                  <span class="texto-justificado">Criacao de sites e landing pages sob medida para todos os nichos</span>
+                </li>
+              </ul>
+              <a
+                href="#agendar"
+                class="w-full inline-flex justify-center items-center gap-2 bg-antero-teal hover:bg-antero-tealDark text-white font-bold text-sm px-6 py-4 rounded-xl transition-all shadow-teal"
+              >
+                <span>Agendar 1a Consultoria e Consultar Pacote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AUTOMACAO DE ATENDIMENTO VIA SITE PARA A ESCALA 5X2 -->
+    <section id="escala-5x2" class="py-20 lg:py-24 bg-antero-surface border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal texto-justificado">
+          <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Saida Estrategica na Regulamentacao da Escala 5x2</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+            Automacao de atendimentos via site como saida para a nova regulamentacao da escala 5x2
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mt-4 texto-justificado">
+            Com a regulamentacao da <strong>escala 5x2</strong>, as empresas precisam manter o atendimento funcionando sem sobrecarregar equipes nem aumentar custos com horas extras. A <strong>automacao de atendimentos atraves de sites</strong>, com triagem inicial, respostas frequentes, agendamento online e captacao de contatos, funciona como uma saida pratica e gera <strong>economia real para a empresa</strong>, sempre dentro da <strong>LGPD</strong> e das <strong>normas trabalhistas</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="p-7 rounded-2xl bg-white border border-slate-200/80 shadow-soft texto-justificado">
+            <div class="w-11 h-11 rounded-xl bg-antero-tealSoft text-antero-teal flex items-center justify-center mb-5">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-antero-dark mb-2.5">Continuidade na Escala 5x2</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              O site recebe duvidas comuns, pedidos de orcamento e agendamentos nos dias de folga ou fora do horario comercial, reduzindo filas e sobrecarga na equipe.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-white border border-slate-200/80 shadow-soft texto-justificado">
+            <div class="w-11 h-11 rounded-xl bg-antero-tealSoft text-antero-teal flex items-center justify-center mb-5">
+              <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-antero-dark mb-2.5">Economia Real para a Empresa</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              A triagem automatizada filtra demandas antes do atendimento humano, trazendo economia real na operacao e melhor aproveitamento do tempo da equipe.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-white border border-slate-200/80 shadow-soft texto-justificado">
+            <div class="w-11 h-11 rounded-xl bg-antero-tealSoft text-antero-teal flex items-center justify-center mb-5">
+              <i data-lucide="scale" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-antero-dark mb-2.5">Dentro da LGPD e Normas Trabalhistas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              O sistema apoia o atendimento sem substituir indevidamente jornadas, folgas ou convencoes trabalhistas, tratando os dados dos clientes conforme a <strong>LGPD</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROPOSTA DE VALOR / SOLUCOES (BENTO GRID) -->
+    <section id="solucoes" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-14 reveal texto-justificado">
+          <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Solucoes de Alto Impacto</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+            Tudo o que sua marca precisa para se blindar, acelerar e cruzar fronteiras.
+          </h2>
+          <p class="text-slate-600 text-lg mt-4 texto-justificado">
+            Combinamos visao juridica pratica, criacao de sites e landing pages para todos os nichos, automacao alinhada a escala 5x2, inteligencia comercial e execucao tecnica.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+
+          <!-- Card Destaque 1 -->
+          <div class="md:col-span-4 bg-antero-dark text-white rounded-2xl p-8 sm:p-10 shadow-soft flex flex-col justify-between relative overflow-hidden group reveal texto-justificado">
+            <div class="absolute top-0 right-0 w-72 h-72 bg-antero-teal/20 rounded-full blur-3xl -mr-20 -mt-20 transition-transform duration-500 group-hover:scale-110" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-xl bg-antero-teal/20 border border-antero-teal/40 flex items-center justify-center mb-6">
+                <i data-lucide="shield-check" class="w-6 h-6 text-cyan-300"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl mb-3">Registro e Blindagem de Marcas no INPI com LP Gratis no Pacote</h3>
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl texto-justificado">
+                Nao arrisque investir anos em marketing e perder o nome da sua empresa para terceiros. Realizamos busca de anterioridade, protocolo por classe e acompanhamento ate o certificado, com pacotes que incluem entrega de landing page gratis.
+              </p>
+            </div>
+            <div class="relative z-10 mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3 text-xs font-medium text-slate-300">
+              <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Pacote Marca + LP Gratis</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Busca de Colidencia</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Monitoramento RPI</span>
+              <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Oposicoes e Recursos</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="md:col-span-2 bg-antero-surface rounded-2xl p-8 border border-slate-200/80 shadow-soft hover:border-antero-teal/50 transition-colors flex flex-col justify-between reveal texto-justificado">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-antero-tealSoft flex items-center justify-center mb-6">
+                <i data-lucide="globe" class="w-6 h-6 text-antero-teal"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl text-antero-dark mb-3">Sites, Landing Pages e Automacao 5x2</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed texto-justificado">
+                Criacao de sites e landing pages personalizadas para todos os nichos, com automacao de atendimentos via site para a escala 5x2, economia real, LGPD e normas trabalhistas.
+              </p>
+            </div>
+            <a href="#projetos-criados" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-antero-teal hover:text-antero-tealDark transition-colors">
+              <span>Ver paginas ja criadas</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="md:col-span-3 bg-antero-surface rounded-2xl p-8 border border-slate-200/80 shadow-soft hover:border-antero-teal/50 transition-colors reveal texto-justificado">
+            <div class="w-12 h-12 rounded-xl bg-antero-tealSoft flex items-center justify-center mb-6">
+              <i data-lucide="plane-takeoff" class="w-6 h-6 text-antero-teal"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-antero-dark mb-3">Internacionalizacao Brasil e Mercosul</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed texto-justificado">
+              Apoio estrategico para empresas que buscam eficiencia tributaria, regime de Maquila no Paraguai, registro internacional de marcas e conexoes comerciais B2B.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="md:col-span-3 bg-antero-surface rounded-2xl p-8 border border-slate-200/80 shadow-soft hover:border-antero-teal/50 transition-colors reveal texto-justificado">
+            <div class="w-12 h-12 rounded-xl bg-antero-tealSoft flex items-center justify-center mb-6">
+              <i data-lucide="trending-up" class="w-6 h-6 text-antero-teal"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-antero-dark mb-3">Provas Digitais, Aceleracao e Mediacao</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed texto-justificado">
+              Coleta de provas digitais com cadeia de custodia, estruturacao comercial B2B, mediacao extrajudicial para resolucao agil de conflitos empresariais e correspondencia juridica com precisao de prazos.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PAGINAS, SITES E PROJETOS JA CRIADOS -->
+    <section id="projetos-criados" class="py-20 lg:py-24 bg-antero-surface border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal texto-justificado">
+          <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Paginas e Sites Ja Criados</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+            Paginas e aplicacoes ja desenvolvidas para diferentes nichos
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-3 texto-justificado">
+            Exemplos de paginas, sites e aplicacoes ja criados para consultoria, saude odontologica, servicos locais e esporte:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between texto-justificado">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-antero-teal">Consultoria e Agendamento</span>
+              <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Antero Consultoria</h3>
+              <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+                Landing page institucional com agendamento online, FAQ, botao direto de WhatsApp e painel restrito para acompanhamento de clientes.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-500 mt-5 pt-4 border-t border-slate-200/70">Marcas, Web e Expansao</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between texto-justificado">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-antero-teal">Clinicas Odontologicas (RMF)</span>
+              <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Paginas para Clinicas Odontologicas</h3>
+              <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+                Paginas e modelos criados para clinicas como SorriBem, Vamos Sorrir, Sorria Leste, OralClinical, Green Clinic, Riso Clear, OdontoClin, Odonto Vip e Odonto Vital.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-500 mt-5 pt-4 border-t border-slate-200/70">Fortaleza, Eusebio e Maracanau</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between texto-justificado">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-antero-teal">Servicos e Fidelizacao</span>
+              <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Barbearia Sr. Bigode</h3>
+              <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+                Aplicacao e pagina criadas para agendamento de cortes e servicos e fidelizacao de clientes pelo WhatsApp.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-500 mt-5 pt-4 border-t border-slate-200/70">Agendamento e Fidelidade</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between texto-justificado">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-antero-teal">Esporte e Gestao de Grupos</span>
+              <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Vou de Volei Brasil e Master 35+</h3>
+              <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+                Aplicacao web para grupos de volei com lista de presenca, sorteio de times e patrocinadores, alem de portal para o Maracanau Master Volei 35+.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-500 mt-5 pt-4 border-t border-slate-200/70">Web App e Portal Esportivo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COMO FUNCIONA / METODOLOGIA -->
+    <section id="metodo" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Processo Transparente</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+            Como funciona a sua jornada conosco
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-4 texto-justificado">
+            Quatro passos simples para sair da vulnerabilidade, colocar sua pagina no ar e assumir o controle total da sua marca.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="p-6 rounded-2xl bg-antero-surface border border-slate-200/70 reveal texto-justificado">
+            <span class="font-display font-extrabold text-5xl text-antero-teal/25 select-none">01</span>
+            <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">1a Consultoria Gratis</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              Voce escolhe o melhor dia e horario abaixo. Ouvimos seu momento atual e mapeamos riscos, pacotes com landing page gratis, automacao na escala 5x2 e oportunidades.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-antero-surface border border-slate-200/70 reveal texto-justificado">
+            <span class="font-display font-extrabold text-5xl text-antero-teal/25 select-none">02</span>
+            <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Diagnostico Tecnico</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              Realizamos busca oficial no INPI, estudo de viabilidade de expansao ou definicao de escopo para sua landing page, site do nicho ou automacao dentro da LGPD.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-antero-surface border border-slate-200/70 reveal texto-justificado">
+            <span class="font-display font-extrabold text-5xl text-antero-teal/25 select-none">03</span>
+            <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Execucao e Protocolo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              Estruturamos a documentacao, protocolamos junto aos orgaos competentes e desenvolvemos a landing page gratis do pacote ou o site sob medida.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-antero-surface border border-slate-200/70 reveal texto-justificado">
+            <span class="font-display font-extrabold text-5xl text-antero-teal/25 select-none">04</span>
+            <h3 class="font-display font-bold text-lg text-antero-dark mt-2 mb-2">Acompanhamento Ativo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed texto-justificado">
+              Voce recebe atualizacoes claras em cada marco importante ate a conquista definitiva da protecao, presenca digital, economia operacional e escala.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SECAO DE AGENDAMENTO DA 1A CONSULTORIA GRATIS -->
+    <section id="agendar" class="py-20 lg:py-28 bg-antero-dark relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-antero-teal/15 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+          <div class="lg:col-span-5 text-white reveal texto-justificado">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-antero-teal/20 border border-antero-teal/40 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-5">
+              Vagas Limitadas na Semana
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight mb-5">
+              Agende sua <span class="text-antero-teal">1a Consultoria Gratis</span> agora mesmo
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 texto-justificado">
+              Em 30 minutos de conversa objetiva (online via Google Meet ou WhatsApp), analisamos a situacao da sua marca, apresentamos o pacote com landing page gratis ou o site do seu nicho e mostramos como automatizar atendimentos na escala 5x2.
+            </p>
+
+            <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-antero-teal/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-300"></i>
+                </div>
+                <span class="texto-justificado">Pre-analise gratuita de disponibilidade no INPI e pacote com landing page gratis.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-antero-teal/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-300"></i>
+                </div>
+                <span class="texto-justificado">Orientacao sobre site personalizado e automacao na escala 5x2 com LGPD e normas trabalhistas.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-antero-teal/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-300"></i>
+                </div>
+                <span class="texto-justificado">Confirmacao e lembretes enviados diretamente no seu WhatsApp e E-mail.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-2xl border border-slate-200">
+              <div class="mb-6 texto-justificado">
+                <h3 class="font-display font-bold text-2xl text-antero-dark">Reserve seu horario</h3>
+                <p class="text-sm text-antero-muted mt-1">Preencha seus dados abaixo para confirmar sua sessao gratuita.</p>
+              </div>
+
+              <form id="booking-form" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nome Completo *</label>
+                    <input type="text" id="client-name" required placeholder="Ex: Joao Silva" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all" />
+                  </div>
+                  <div>
+                    <label for="client-company" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Empresa / Marca *</label>
+                    <input type="text" id="client-company" required placeholder="Ex: Silva Alimentos Ltda" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="client-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">WhatsApp (com DDD) *</label>
+                    <input type="tel" id="client-whatsapp" required placeholder="(85) 99999-9999" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all" />
+                  </div>
+                  <div>
+                    <label for="client-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">E-mail *</label>
+                    <input type="email" id="client-email" required placeholder="joao@suaempresa.com.br" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="sm:col-span-1">
+                    <label for="client-service" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Objetivo Principal *</label>
+                    <select id="client-service" required class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm bg-white transition-all">
+                      <option value="Pacote Registro de Marca + Landing Page Gratis">Pacote Marca + LP Gratis</option>
+                      <option value="Automacao de Atendimento via Site (Escala 5x2)">Automacao via Site (Escala 5x2)</option>
+                      <option value="Site / Landing Page Personalizada">Site / LP Personalizada</option>
+                      <option value="Registro de Marca (INPI)">Registro de Marca (INPI)</option>
+                      <option value="Internacionalizacao (Brasil e Paraguai)">Internacionalizacao (BR e PY)</option>
+                      <option value="Preservacao de Provas Digitais">Provas Digitais</option>
+                      <option value="Aceleracao e Mediacao">Aceleracao e Mediacao</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="client-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Data Desejada *</label>
+                    <input type="date" id="client-date" required class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all" />
+                  </div>
+                  <div>
+                    <label for="client-time" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Horario *</label>
+                    <select id="client-time" required class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm bg-white transition-all">
+                      <option value="09:00">09:00</option>
+                      <option value="10:30">10:30</option>
+                      <option value="14:00">14:00</option>
+                      <option value="15:30">15:30</option>
+                      <option value="17:00">17:00</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="client-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Detalhes sobre sua marca, escala 5x2, nicho ou site (Opcional)</label>
+                  <textarea id="client-notes" rows="2" placeholder="Ex: Quero pacote de registro de marca com landing page gratis ou automatizar atendimentos via site na escala 5x2..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-5 pt-1">
+                  <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
+                    <input type="checkbox" id="notify-whatsapp" checked class="w-4 h-4 rounded text-antero-teal focus:ring-antero-teal border-slate-300" />
+                    <span>Receber confirmacao e lembrete via WhatsApp</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
+                    <input type="checkbox" id="notify-email" checked class="w-4 h-4 rounded text-antero-teal focus:ring-antero-teal border-slate-300" />
+                    <span>Receber confirmacao por E-mail</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="w-full inline-flex justify-center items-center gap-2.5 bg-antero-teal hover:bg-antero-tealDark text-white font-bold text-base px-6 py-4 rounded-xl transition-all shadow-teal hover:-translate-y-0.5">
+                  <i data-lucide="check-circle" class="w-5 h-5"></i>
+                  <span>Confirmar 1a Consultoria Gratis</span>
+                </button>
+              </form>
+
+              <!-- Tela de Sucesso -->
+              <div id="booking-success" class="hidden text-center py-6 space-y-5">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                  <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <div>
+                  <h4 class="font-display font-extrabold text-2xl text-antero-dark">Agendamento Registrado!</h4>
+                  <p id="success-summary" class="text-sm text-slate-600 mt-2 max-w-md mx-auto texto-justificado"></p>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                  <a id="success-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Confirmar Agora no WhatsApp</span>
+                  </a>
+                  <button type="button" onclick="resetBookingForm()" class="inline-flex justify-center items-center gap-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                    <span>Fazer Novo Agendamento</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DEPOIMENTOS / SATISFACAO -->
+    <section id="resultados" class="py-20 lg:py-28 bg-antero-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+          <div class="max-w-2xl texto-justificado">
+            <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Satisfacao de Clientes</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+              Empresas que protegeram e aceleraram suas marcas
+            </h2>
+            <p class="text-xs text-slate-500 mt-2 texto-justificado">
+              Exemplos ilustrativos de satisfacao exibidos na pagina para demonstrar o atendimento em marcas, expansao, provas digitais e sites.
+            </p>
+          </div>
+          <a href="https://www.instagram.com/anteroconsultoria/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-antero-dark hover:text-antero-teal transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4 text-antero-teal"></i>
+            <span>@anteroconsultoria</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col justify-between reveal texto-justificado">
+            <div>
+              <div class="flex gap-1 text-antero-teal mb-4" aria-label="5 de 5 estrelas">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic texto-justificado">
+                "Na primeira consultoria gratuita ja identificamos uma marca parecida no INPI que poderia atrapalhar nosso lancamento. A orientacao evitou retrabalho em fachada e embalagens."
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <p class="font-display font-bold text-sm text-antero-dark">Marcelo Rodrigues</p>
+              <p class="text-xs text-antero-muted">Socio-Fundador, Rede de Alimentacao (Exemplo ilustrativo)</p>
+            </div>
+          </article>
+
+          <article class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col justify-between reveal texto-justificado">
+            <div>
+              <div class="flex gap-1 text-antero-teal mb-4" aria-label="5 de 5 estrelas">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic texto-justificado">
+                "Tivemos um suporte claro para estruturar nossa operacao internacional e proteger nossa marca no Mercosul, com comunicacao direta e objetiva."
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <p class="font-display font-bold text-sm text-antero-dark">Patricia Vasconcelos</p>
+              <p class="text-xs text-antero-muted">Diretora Comercial, Industria Textil (Exemplo ilustrativo)</p>
+            </div>
+          </article>
+
+          <article class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col justify-between reveal texto-justificado">
+            <div>
+              <div class="flex gap-1 text-antero-teal mb-4" aria-label="5 de 5 estrelas">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic texto-justificado">
+                "A coleta tecnica das provas digitais contra uma copia indevida de anuncios ajudou a resolver a situacao de forma rapida e extrajudicial."
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <p class="font-display font-bold text-sm text-antero-dark">Henrique Alencar</p>
+              <p class="text-xs text-antero-muted">CEO, E-commerce e Distribuicao (Exemplo ilustrativo)</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. QUEBRA DE OBJECOES (FAQ INTERATIVO) -->
+    <section id="faq" class="py-20 lg:py-28 bg-white border-t border-slate-200/80">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="text-antero-teal font-bold text-xs uppercase tracking-[0.2em]">Perguntas Frequentes</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-antero-dark mt-2 tracking-tight">
+            Duvidas comuns antes de agendar
+          </h2>
+        </div>
+
+        <div class="space-y-4 reveal">
+          <div class="faq-item border border-slate-200 rounded-xl bg-antero-surface overflow-hidden" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-expanded="true">
+              <span class="font-display font-bold text-base sm:text-lg text-antero-dark">Como a automacao de atendimentos via site ajuda na escala 5x2?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-antero-teal shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed texto-justificado">
+                  Com a regulamentacao da escala 5x2, a automacao via site organiza triagens iniciais, duvidas frequentes, agendamentos e captacao de contatos, gerando economia real para a empresa sem burlar limites de jornada ou descansos previstos nas normas trabalhistas e respeitando a LGPD.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-slate-200 rounded-xl bg-antero-surface overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-antero-dark">Como funciona o pacote de registro de marca com landing page gratis?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-antero-teal shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed texto-justificado">
+                  Nos pacotes de registro de marca participantes, voce contrata o processo de registro da sua marca e recebe uma landing page profissional gratis alinhada ao seu negocio para captar clientes e direcionar ao WhatsApp.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-slate-200 rounded-xl bg-antero-surface overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-antero-dark">Voces criam sites e landing pages para quais nichos de mercado?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-antero-teal shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed texto-justificado">
+                  Atendemos todos os nichos de mercado, incluindo clinicas odontologicas e de estetica, escritorios, comercio, industrias, servicos, barbearias, grupos esportivos e operacoes B2B, com projetos personalizados para cada segmento.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-slate-200 rounded-xl bg-antero-surface overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-antero-dark">A 1a consultoria e gratuita e sem compromisso?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-antero-teal shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed texto-justificado">
+                  Sim, e gratuita. Nessa conversa inicial avaliamos seu cenario, verificamos pontos de atencao no registro ou na expansao e apresentamos as opcoes de pacotes com landing page gratis ou projetos web.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-slate-200 rounded-xl bg-antero-surface overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-antero-dark">Ja tenho CNPJ e perfil no Instagram. Preciso registrar no INPI?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-antero-teal shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed texto-justificado">
+                  Sim. O CNPJ protege apenas a razao social no estado, e redes sociais nao garantem propriedade da marca. O registro no INPI e o que assegura exclusividade nacional.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-slate-200 rounded-xl bg-antero-surface overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-antero-teal" aria-expanded="false">
+              <span class="font-display font-bold text-base sm:text-lg text-antero-dark">Como funciona a consultoria de internacionalizacao de marcas?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-antero-teal shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed texto-justificado">
+                  Avaliamos o preparo da empresa para atuar fora do pais, com foco no eixo Brasil e Paraguai, orientando sobre registro internacional, estrutura produtiva e conexoes comerciais.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. CTA FINAL -->
+    <section class="py-16 bg-antero-teal text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+        <div class="texto-justificado">
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">Sua marca precisa de protecao, presenca digital e bom atendimento.</h2>
+          <p class="text-cyan-50 mt-2 text-base">Agende sua 1a consultoria gratuita ou fale com nossa equipe no WhatsApp.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="#agendar" class="inline-flex justify-center items-center gap-2 bg-antero-dark hover:bg-slate-900 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition-all shadow-lg hover:-translate-y-0.5">
+            <span>Agendar Consultoria</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="https://wa.me/558592550496?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20minha%201%C2%AA%20consultoria%20gratuita%20com%20a%20Antero%20Consultoria."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex justify-center items-center gap-2 bg-white hover:bg-slate-100 text-antero-dark font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition-all shadow-lg hover:-translate-y-0.5"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+            <span>(85) 9255-0496</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VISAO 2: ABA DE ACOMPANHAMENTO DE CLIENTES (RESTRITA AO ADMINISTRADOR) -->
+  <!-- ===================================================================== -->
+  <section id="view-crm" class="hidden min-h-screen pt-28 pb-20 bg-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabecalho do Painel -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+        <div class="texto-justificado">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-antero-teal mb-1">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>Area Restrita do Administrador e Gestao de Agendamentos</span>
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-antero-dark">
+            Painel de Acompanhamento de Clientes
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Acesso exclusivo do administrador. Gerencie agendamentos, envie lembretes, exporte a base e altere sua senha quando quiser.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="openPasswordModal()" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm" title="Definir ou modificar a senha do administrador">
+            <i data-lucide="key-round" class="w-4 h-4 text-antero-teal"></i>
+            <span>Definir / Alterar Senha</span>
+          </button>
+
+          <input type="file" id="logo-uploader" accept="image/*" class="hidden" onchange="uploadCustomLogo(event)" />
+          <button type="button" onclick="document.getElementById('logo-uploader').click()" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm" title="Selecione o arquivo .jfif ou .png da sua logo para exibir no site">
+            <i data-lucide="image-plus" class="w-4 h-4 text-antero-teal"></i>
+            <span>Carregar Logo Oficial</span>
+          </button>
+
+          <button type="button" onclick="exportToCSV()" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm">
+            <i data-lucide="download" class="w-4 h-4 text-antero-teal"></i>
+            <span>Exportar Base (CSV)</span>
+          </button>
+
+          <button type="button" onclick="switchView('site')" class="inline-flex items-center gap-2 bg-antero-dark hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Voltar ao Site</span>
+          </button>
+
+          <button type="button" onclick="logoutAdmin()" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Bloquear / Sair</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards de Metricas do CRM -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total na Base</p>
+          <p id="stat-total" class="font-display font-extrabold text-3xl text-antero-dark mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Agendados</p>
+          <p id="stat-agendado" class="font-display font-extrabold text-3xl text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-antero-teal">Confirmados</p>
+          <p id="stat-confirmado" class="font-display font-extrabold text-3xl text-antero-teal mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Concluidos</p>
+          <p id="stat-concluido" class="font-display font-extrabold text-3xl text-emerald-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros e Busca -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row gap-4 justify-between items-center">
+        <div class="relative w-full sm:max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="crm-search"
+            oninput="renderCRM()"
+            placeholder="Buscar por nome, empresa, WhatsApp ou e-mail..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm"
+          />
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <select id="crm-filter-status" onchange="renderCRM()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-antero-teal outline-none">
+            <option value="TODOS">Todos os Status</option>
+            <option value="Agendado">Agendado</option>
+            <option value="Confirmado">Confirmado</option>
+            <option value="Concluido">Concluido</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabela de Clientes / Agendamentos -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-4 px-5">Cliente / Marca</th>
+                <th class="py-4 px-5">Contato</th>
+                <th class="py-4 px-5">Consultoria e Data</th>
+                <th class="py-4 px-5">Status</th>
+                <th class="py-4 px-5 text-right">Confirmacao e Lembretes</th>
+              </tr>
+            </thead>
+            <tbody id="crm-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div id="crm-empty-state" class="hidden py-16 px-6 text-center">
+          <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="calendar-x" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-antero-dark">Nenhum agendamento encontrado</h3>
+          <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+            Os clientes que agendarem a 1a consultoria gratuita no site aparecerao aqui.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL 1: LOGIN DO ADMINISTRADOR -->
+  <div
+    id="admin-login-modal"
+    class="hidden fixed inset-0 z-[60] bg-antero-dark/75 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative texto-justificado">
+      <button
+        type="button"
+        onclick="closeLoginModal()"
+        class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+        aria-label="Fechar janela de acesso"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-xl bg-antero-tealSoft text-antero-teal flex items-center justify-center mb-4">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+
+      <h2 id="login-modal-title" class="font-display font-extrabold text-2xl text-antero-dark">
+        Acesso Restrito do Administrador
+      </h2>
+      <p id="login-modal-subtitle" class="text-sm text-antero-muted mt-1 mb-6 texto-justificado">
+        Digite sua senha de administrador para abrir a aba de agendamentos.
+      </p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+            Senha do Administrador
+          </label>
+          <input
+            type="password"
+            id="login-password"
+            required
+            autocomplete="current-password"
+            placeholder="Digite sua senha"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all"
+          />
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+          Senha incorreta. Tente novamente.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full inline-flex justify-center items-center gap-2 bg-antero-teal hover:bg-antero-tealDark text-white font-bold text-sm px-5 py-3.5 rounded-xl transition-all shadow-teal"
+        >
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Entrar na Aba de Agendamentos</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DEFINIR OU ALTERAR SENHA DO ADMINISTRADOR -->
+  <div
+    id="password-settings-modal"
+    class="hidden fixed inset-0 z-[60] bg-antero-dark/75 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="password-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative texto-justificado">
+      <button
+        type="button"
+        onclick="closePasswordModal()"
+        class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+        aria-label="Fechar janela de senha"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-xl bg-antero-tealSoft text-antero-teal flex items-center justify-center mb-4">
+        <i data-lucide="key-round" class="w-6 h-6"></i>
+      </div>
+
+      <h2 id="password-modal-title" class="font-display font-extrabold text-2xl text-antero-dark">
+        Definir ou Modificar Senha
+      </h2>
+      <p class="text-sm text-antero-muted mt-1 mb-6 texto-justificado">
+        Crie uma nova senha para proteger a aba de agendamentos. Se ja existir uma senha, informe a atual antes de alterar.
+      </p>
+
+      <form id="password-change-form" class="space-y-4">
+        <div id="current-password-group" class="hidden">
+          <label for="current-admin-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+            Senha Atual
+          </label>
+          <input
+            type="password"
+            id="current-admin-password"
+            autocomplete="current-password"
+            placeholder="Digite a senha atual"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all"
+          />
+        </div>
+
+        <div>
+          <label for="new-admin-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+            Nova Senha (minimo 4 caracteres)
+          </label>
+          <input
+            type="password"
+            id="new-admin-password"
+            required
+            minlength="4"
+            autocomplete="new-password"
+            placeholder="Crie sua nova senha"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all"
+          />
+        </div>
+
+        <div>
+          <label for="confirm-admin-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+            Confirmar Nova Senha
+          </label>
+          <input
+            type="password"
+            id="confirm-admin-password"
+            required
+            minlength="4"
+            autocomplete="new-password"
+            placeholder="Repita a nova senha"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-antero-teal focus:ring-2 focus:ring-antero-teal/20 outline-none text-sm transition-all"
+          />
+        </div>
+
+        <p id="password-feedback" class="hidden text-xs font-semibold rounded-lg px-3 py-2"></p>
+
+        <button
+          type="submit"
+          class="w-full inline-flex justify-center items-center gap-2 bg-antero-teal hover:bg-antero-tealDark text-white font-bold text-sm px-5 py-3.5 rounded-xl transition-all shadow-teal"
+        >
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>Salvar Senha do Administrador</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER COM ENDERECO E WHATSAPP OFICIAIS                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-antero-dark text-slate-400 border-t border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+
+        <div class="md:col-span-2 texto-justificado">
+          <div class="inline-block bg-white rounded-xl px-3.5 py-2 mb-4">
+            <img
+              id="brand-logo-footer"
+              src="Logo - Antero Consultoria de Aceleracao e Internacionalizacao de Marcas.jfif"
+              alt="Antero Consultoria"
+              class="h-10 w-auto object-contain"
+              onerror="handleLogoError(this, 'logo-fallback-footer')"
+            />
+            <span id="logo-fallback-footer" class="hidden font-display font-extrabold text-antero-dark">Antero Consultoria</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-sm leading-relaxed texto-justificado">
+            Consultoria de Aceleracao e Internacionalizacao de Marcas. Registro no INPI com pacotes incluindo landing page gratis, criacao de sites para todos os nichos, automacao via site para a escala 5x2 (LGPD e normas trabalhistas) e expansao Brasil e Mercosul.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Navegacao</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#solucoes" onclick="switchView('site')" class="hover:text-antero-teal transition-colors">Solucoes</a></li>
+            <li><a href="#sites-landpages" onclick="switchView('site')" class="hover:text-antero-teal transition-colors">Sites e LP Gratis</a></li>
+            <li><a href="#escala-5x2" onclick="switchView('site')" class="hover:text-antero-teal transition-colors">Escala 5x2 e Web</a></li>
+            <li><a href="#projetos-criados" onclick="switchView('site')" class="hover:text-antero-teal transition-colors">Projetos Criados</a></li>
+            <li><a href="#metodo" onclick="switchView('site')" class="hover:text-antero-teal transition-colors">Como Funciona</a></li>
+            <li><a href="#agendar" onclick="switchView('site')" class="hover:text-antero-teal transition-colors">1a Consultoria Gratis</a></li>
+            <li><button type="button" onclick="requestAdminAccess()" class="hover:text-antero-teal transition-colors inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Aba de Agendamentos (Admin)</span></button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contato e Endereco</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-antero-teal shrink-0 mt-0.5"></i>
+              <span>Rua Ant Correia Viana, Luzardo Viana, Maracanau/Ce.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <a href="https://wa.me/558592550496?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Antero%20Consultoria." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors font-medium text-slate-200">(85) 9255-0496</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="instagram" class="w-4 h-4 text-antero-teal shrink-0"></i>
+              <a href="https://www.instagram.com/anteroconsultoria/" target="_blank" rel="noopener noreferrer" class="hover:text-antero-teal transition-colors">@anteroconsultoria</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-antero-teal shrink-0"></i>
+              <a href="mailto:contato@anteroconsultoria.com.br" class="hover:text-antero-teal transition-colors">contato@anteroconsultoria.com.br</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> Antero Consultoria de Aceleracao e Internacionalizacao de Marcas. Todos os direitos reservados.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-slate-300 transition-colors">Politica de Privacidade (LGPD)</a>
+          <a href="#" class="hover:text-slate-300 transition-colors">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOTAO FLUTUANTE DE WHATSAPP (85 9255-0496)                            -->
+  <!-- ===================================================================== -->
+  <a
+    href="https://wa.me/558592550496?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Antero%20Consultoria%20sobre%20a%201%C2%AA%20consultoria%20gratuita."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp da Antero Consultoria (85) 9255-0496"
+    class="fixed bottom-5 right-5 z-50 group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3.5 rounded-full shadow-2xl transition-all hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400"
+  >
+    <i data-lucide="message-circle" class="w-6 h-6 shrink-0"></i>
+    <span class="hidden sm:inline font-semibold text-sm pr-1">WhatsApp</span>
+  </a>
+
+  <!-- Container de Notificacoes (Toast) -->
+  <div id="toast-container" class="fixed bottom-20 right-5 z-50 space-y-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO (ES6+)                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    const CONFIG = {
+      companyName: 'Antero Consultoria',
+      consultantWhatsApp: '558592550496',
+      consultantEmail: 'contato@anteroconsultoria.com.br',
+      storageKey: 'antero_consultoria_agendamentos_v1',
+      logoStorageKey: 'antero_consultoria_logo_custom_v1',
+      adminPassHashKey: 'antero_admin_pass_hash_v1',
+      adminSessionKey: 'antero_admin_session_active',
+      webhookUrl: ''
+    };
+
+    let currentView = 'site';
+
+    async function hashPassword(plainText) {
+      const normalized = String(plainText || '');
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        const data = new TextEncoder().encode(normalized);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      let hash = 0;
+      for (let i = 0; i < normalized.length; i += 1) {
+        hash = (hash * 31 + normalized.charCodeAt(i)) >>> 0;
+      }
+      return `fb_${hash.toString(16)}_${normalized.length}`;
+    }
+
+    function hasConfiguredPassword() {
+      return Boolean(localStorage.getItem(CONFIG.adminPassHashKey));
+    }
+
+    function isAdminAuthenticated() {
+      return sessionStorage.getItem(CONFIG.adminSessionKey) === 'true';
+    }
+
+    function handleLogoError(imgEl, fallbackId) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById(fallbackId);
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function applySavedLogo() {
+      const savedLogo = localStorage.getItem(CONFIG.logoStorageKey);
+      if (!savedLogo) return;
+      ['brand-logo-header', 'brand-logo-footer'].forEach((id, idx) => {
+        const img = document.getElementById(id);
+        const fb = document.getElementById(idx === 0 ? 'logo-fallback-header' : 'logo-fallback-footer');
+        if (img) {
+          img.src = savedLogo;
+          img.classList.remove('hidden');
+        }
+        if (fb) fb.classList.add('hidden');
+      });
+    }
+
+    function uploadCustomLogo(event) {
+      if (!isAdminAuthenticated()) {
+        openLoginModal();
+        return;
+      }
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          localStorage.setItem(CONFIG.logoStorageKey, e.target.result);
+          applySavedLogo();
+          showToast('Logo oficial aplicada com sucesso no cabecalho e rodape!');
+        } catch (err) {
+          showToast('Imagem muito grande para salvar no navegador. Use um arquivo menor.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const DEMO_LEADS = [
+      {
+        id: 'lead-demo-1',
+        name: 'Eduardo Cavalcante',
+        company: 'Cavalcante Distribuidora',
+        whatsapp: '85988776655',
+        email: 'eduardo@cavalcantedist.com.br',
+        service: 'Registro de Marca (INPI)',
+        date: getFutureDate(2),
+        time: '10:30',
+        notes: 'Quero registrar o nome e a logo nova antes de abrir a filial.',
+        notifyWhatsapp: true,
+        notifyEmail: true,
+        status: 'Agendado',
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: 'lead-demo-2',
+        name: 'Camila Mendes',
+        company: 'Mendes Moda Praia',
+        whatsapp: '85999112233',
+        email: 'camila@mendesmodapraia.com.br',
+        service: 'Internacionalizacao (Brasil e Paraguai)',
+        date: getFutureDate(4),
+        time: '14:00',
+        notes: 'Interesse em exportar e avaliar operacao no Paraguai.',
+        notifyWhatsapp: true,
+        notifyEmail: true,
+        status: 'Confirmado',
+        createdAt: new Date().toISOString()
+      }
+    ];
+
+    function getFutureDate(daysAhead) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      return d.toISOString().split('T')[0];
+    }
+
+    function formatDateBR(isoDate) {
+      if (!isoDate) return '-';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function sanitizePhone(phone) {
+      const digits = (phone || '').replace(/\D/g, '');
+      return digits.startsWith('55') ? digits : `55${digits}`;
+    }
+
+    function getLeads() {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      if (!raw) {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(DEMO_LEADS));
+        return [...DEMO_LEADS];
+      }
+      try { return JSON.parse(raw); } catch { return []; }
+    }
+
+    function saveLeads(leads) {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(leads));
+      updateHeaderBadge();
+    }
+
+    function updateHeaderBadge() {
+      const leads = getLeads();
+      const pending = leads.filter(l => l.status === 'Agendado' || l.status === 'Confirmado').length;
+      document.getElementById('header-badge-count').textContent = pending;
+    }
+
+    function switchView(view) {
+      const siteEl = document.getElementById('view-site');
+      const crmEl = document.getElementById('view-crm');
+      const btnLabel = document.getElementById('crm-btn-label');
+      const mobileLabel = document.getElementById('mobile-crm-label');
+
+      if (view === 'crm') {
+        if (!isAdminAuthenticated()) {
+          openLoginModal();
+          return;
+        }
+        currentView = 'crm';
+        siteEl.classList.add('hidden');
+        crmEl.classList.remove('hidden');
+        btnLabel.textContent = 'Voltar ao Site';
+        mobileLabel.textContent = 'Voltar para o Site';
+        renderCRM();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        currentView = 'site';
+        crmEl.classList.add('hidden');
+        siteEl.classList.remove('hidden');
+        btnLabel.textContent = 'Aba Agendamentos';
+        mobileLabel.textContent = 'Aba de Agendamentos (Admin)';
+      }
+    }
+
+    function requestAdminAccess() {
+      if (isAdminAuthenticated()) {
+        switchView(currentView === 'site' ? 'crm' : 'site');
+        return;
+      }
+      openLoginModal();
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      const errorEl = document.getElementById('login-error');
+      const passInput = document.getElementById('login-password');
+      const subtitleEl = document.getElementById('login-modal-subtitle');
+
+      if (errorEl) errorEl.classList.add('hidden');
+      if (passInput) passInput.value = '';
+      if (subtitleEl) {
+        subtitleEl.textContent = hasConfiguredPassword()
+          ? 'Digite sua senha de administrador para abrir a aba de agendamentos.'
+          : 'Nenhuma senha configurada ainda. Crie sua senha de administrador para liberar o acesso.';
+      }
+      if (modal) modal.classList.remove('hidden');
+      if (passInput) setTimeout(() => passInput.focus(), 50);
+      lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(CONFIG.adminSessionKey);
+      switchView('site');
+      showToast('Sessao administrativa encerrada.');
+    }
+
+    function openPasswordModal() {
+      if (!isAdminAuthenticated()) {
+        openLoginModal();
+        return;
+      }
+      const modal = document.getElementById('password-settings-modal');
+      const currentGroup = document.getElementById('current-password-group');
+      const currentInput = document.getElementById('current-admin-password');
+      const newInput = document.getElementById('new-admin-password');
+      const confirmInput = document.getElementById('confirm-admin-password');
+      const feedbackEl = document.getElementById('password-feedback');
+
+      if (currentInput) currentInput.value = '';
+      if (newInput) newInput.value = '';
+      if (confirmInput) confirmInput.value = '';
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+
+      if (currentGroup) {
+        if (hasConfiguredPassword()) currentGroup.classList.remove('hidden');
+        else currentGroup.classList.add('hidden');
+      }
+
+      if (modal) modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('password-settings-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function showPasswordFeedback(message, isError) {
+      const feedbackEl = document.getElementById('password-feedback');
+      if (!feedbackEl) return;
+      feedbackEl.textContent = message;
+      feedbackEl.className = isError
+        ? 'text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2'
+        : 'text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2';
+      feedbackEl.classList.remove('hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorClass = type === 'success' ? 'bg-antero-dark text-white border-antero-teal' : 'bg-red-600 text-white border-red-400';
+      toast.className = `toast-enter flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 shadow-xl text-sm font-medium ${colorClass}`;
+      toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-antero-teal shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => toast.remove(), 3800);
+    }
+
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const newLead = {
+        id: 'lead-' + Date.now(),
+        name: document.getElementById('client-name').value.trim(),
+        company: document.getElementById('client-company').value.trim(),
+        whatsapp: document.getElementById('client-whatsapp').value.trim(),
+        email: document.getElementById('client-email').value.trim(),
+        service: document.getElementById('client-service').value,
+        date: document.getElementById('client-date').value,
+        time: document.getElementById('client-time').value,
+        notes: document.getElementById('client-notes').value.trim(),
+        notifyWhatsapp: document.getElementById('notify-whatsapp').checked,
+        notifyEmail: document.getElementById('notify-email').checked,
+        status: 'Agendado',
+        createdAt: new Date().toISOString()
+      };
+
+      const leads = getLeads();
+      leads.unshift(newLead);
+      saveLeads(leads);
+
+      if (CONFIG.webhookUrl) {
+        try {
+          await fetch(CONFIG.webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newLead)
+          });
+        } catch (err) {
+          console.warn('Webhook indisponivel:', err);
+        }
+      }
+
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+
+      document.getElementById('success-summary').textContent =
+        `Obrigado, ${newLead.name}! Sua 1a Consultoria Gratis (${newLead.service}) para a marca "${newLead.company}" foi pre-agendada para ${formatDateBR(newLead.date)} as ${newLead.time}.`;
+
+      const clientMsg = encodeURIComponent(
+        `Ola, ${CONFIG.companyName}! Acabei de agendar minha 1a Consultoria Gratis pelo site.
+
+` +
+        `*Nome:* ${newLead.name}
+` +
+        `*Empresa/Marca:* ${newLead.company}
+` +
+        `*Assunto:* ${newLead.service}
+` +
+        `*Data/Hora:* ${formatDateBR(newLead.date)} as ${newLead.time}`
+      );
+      document.getElementById('success-wa-link').href = `https://wa.me/${CONFIG.consultantWhatsApp}?text=${clientMsg}`;
+
+      showToast('Agendamento salvo no banco de dados!');
+      lucide.createIcons();
+    });
+
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('client-date').min = getFutureDate(0);
+      document.getElementById('booking-success').classList.add('hidden');
+      document.getElementById('booking-form').classList.remove('hidden');
+    }
+
+    function renderCRM() {
+      if (!isAdminAuthenticated()) return;
+
+      const leads = getLeads();
+      const search = (document.getElementById('crm-search').value || '').toLowerCase();
+      const statusFilter = document.getElementById('crm-filter-status').value;
+
+      document.getElementById('stat-total').textContent = leads.length;
+      document.getElementById('stat-agendado').textContent = leads.filter(l => l.status === 'Agendado').length;
+      document.getElementById('stat-confirmado').textContent = leads.filter(l => l.status === 'Confirmado').length;
+      document.getElementById('stat-concluido').textContent = leads.filter(l => l.status === 'Concluido' || l.status === 'Concluído').length;
+
+      const filtered = leads.filter(lead => {
+        const matchesSearch =
+          lead.name.toLowerCase().includes(search) ||
+          lead.company.toLowerCase().includes(search) ||
+          lead.email.toLowerCase().includes(search) ||
+          lead.whatsapp.toLowerCase().includes(search);
+        const matchesStatus = statusFilter === 'TODOS' || lead.status === statusFilter;
+        return matchesSearch && matchesStatus;
+      });
+
+      const tbody = document.getElementById('crm-table-body');
+      const emptyState = document.getElementById('crm-empty-state');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const statusColors = {
+        'Agendado': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Confirmado': 'bg-antero-tealSoft text-antero-tealDark border-antero-teal/30',
+        'Concluido': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Cancelado': 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+
+      filtered.forEach(lead => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition-colors';
+        tr.innerHTML = `
+          <td class="py-4 px-5 align-top">
+            <p class="font-display font-bold text-antero-dark">${escapeHtml(lead.name)}</p>
+            <p class="text-xs font-medium text-antero-teal mt-0.5">${escapeHtml(lead.company)}</p>
+            ${lead.notes ? `<p class="text-xs text-slate-500 mt-1 max-w-xs line-clamp-2">"${escapeHtml(lead.notes)}"</p>` : ''}
+          </td>
+          <td class="py-4 px-5 align-top text-xs space-y-1">
+            <p class="font-medium text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
+              ${escapeHtml(lead.whatsapp)}
+            </p>
+            <p class="text-slate-500 flex items-center gap-1.5">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-slate-400"></i>
+              ${escapeHtml(lead.email)}
+            </p>
+          </td>
+          <td class="py-4 px-5 align-top">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">
+              ${escapeHtml(lead.service)}
+            </span>
+            <p class="text-xs font-bold text-antero-dark mt-1.5 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-antero-teal"></i>
+              ${formatDateBR(lead.date)} as ${escapeHtml(lead.time)}
+            </p>
+          </td>
+          <td class="py-4 px-5 align-top">
+            <select onchange="updateLeadStatus('${lead.id}', this.value)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border outline-none cursor-pointer ${statusColors[lead.status] || ''}">
+              <option value="Agendado" ${lead.status === 'Agendado' ? 'selected' : ''}>Agendado</option>
+              <option value="Confirmado" ${lead.status === 'Confirmado' ? 'selected' : ''}>Confirmado</option>
+              <option value="Concluido" ${lead.status === 'Concluido' || lead.status === 'Concluído' ? 'selected' : ''}>Concluido</option>
+              <option value="Cancelado" ${lead.status === 'Cancelado' ? 'selected' : ''}>Cancelado</option>
+            </select>
+          </td>
+          <td class="py-4 px-5 align-top text-right">
+            <div class="flex flex-wrap justify-end gap-1.5">
+              <button type="button" onclick="sendWhatsApp('${lead.id}', 'confirmacao')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors" title="Enviar confirmacao via WhatsApp">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>Confirmar WA</span>
+              </button>
+              <button type="button" onclick="sendWhatsApp('${lead.id}', 'lembrete')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition-colors" title="Enviar lembrete via WhatsApp">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                <span>Lembrete WA</span>
+              </button>
+              <button type="button" onclick="sendEmail('${lead.id}', 'confirmacao')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-antero-teal hover:bg-antero-tealDark text-white text-xs font-semibold transition-colors" title="Enviar confirmacao por E-mail">
+                <i data-lucide="mail-check" class="w-3.5 h-3.5"></i>
+                <span>E-mail</span>
+              </button>
+              <button type="button" onclick="sendEmail('${lead.id}', 'lembrete')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors" title="Enviar lembrete por E-mail">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span>Lembrar E-mail</span>
+              </button>
+              <button type="button" onclick="deleteLead('${lead.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Remover registro">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    function updateLeadStatus(id, newStatus) {
+      if (!isAdminAuthenticated()) return;
+      const leads = getLeads();
+      const idx = leads.findIndex(l => l.id === id);
+      if (idx !== -1) {
+        leads[idx].status = newStatus;
+        saveLeads(leads);
+        renderCRM();
+        showToast(`Status atualizado para "${newStatus}".`);
+      }
+    }
+
+    function deleteLead(id) {
+      if (!isAdminAuthenticated()) return;
+      if (!confirm('Deseja realmente remover este agendamento da base?')) return;
+      saveLeads(getLeads().filter(l => l.id !== id));
+      renderCRM();
+      showToast('Registro removido.');
+    }
+
+    function sendWhatsApp(id, type) {
+      if (!isAdminAuthenticated()) return;
+      const lead = getLeads().find(l => l.id === id);
+      if (!lead) return;
+      const phone = sanitizePhone(lead.whatsapp);
+      const dateStr = formatDateBR(lead.date);
+
+      const text = type === 'confirmacao'
+        ? `Ola, *${lead.name}*! Tudo bem?
+
+Aqui e da *${CONFIG.companyName}*. Sua *1a Consultoria Gratuita* para a marca *${lead.company}* esta *CONFIRMADA*.
+
+*Tema:* ${lead.service}
+*Data:* ${dateStr}
+*Horario:* ${lead.time}
+
+Qualquer imprevisto, basta nos avisar por aqui.`
+        : `Ola, *${lead.name}*! Passando para lembrar da nossa *1a Consultoria Gratuita* pela *${CONFIG.companyName}*.
+
+*Marca:* ${lead.company}
+*Data:* ${dateStr}
+*Horario:* ${lead.time}
+
+Podemos confirmar sua presenca?`;
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      showToast(type === 'confirmacao' ? 'WhatsApp aberto com confirmacao!' : 'WhatsApp aberto com lembrete!');
+    }
+
+    function sendEmail(id, type) {
+      if (!isAdminAuthenticated()) return;
+      const lead = getLeads().find(l => l.id === id);
+      if (!lead) return;
+      const dateStr = formatDateBR(lead.date);
+      const subject = type === 'confirmacao'
+        ? `Confirmacao: 1a Consultoria Gratis - ${CONFIG.companyName}`
+        : `Lembrete: Sua Consultoria Gratis (${dateStr} as ${lead.time}) - ${CONFIG.companyName}`;
+
+      const body = type === 'confirmacao'
+        ? `Ola, ${lead.name}!
+
+Confirmamos o agendamento da sua 1a Consultoria Gratuita com a ${CONFIG.companyName}.
+
+- Empresa/Marca: ${lead.company}
+- Assunto: ${lead.service}
+- Data: ${dateStr}
+- Horario: ${lead.time}
+
+Atenciosamente,
+Equipe ${CONFIG.companyName}`
+        : `Ola, ${lead.name}!
+
+Este e um lembrete da sua 1a Consultoria Gratuita com a ${CONFIG.companyName}.
+
+- Empresa/Marca: ${lead.company}
+- Data: ${dateStr}
+- Horario: ${lead.time}
+
+Ate breve,
+Equipe ${CONFIG.companyName}`;
+
+      window.location.href = `mailto:${lead.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast('Cliente de e-mail aberto com mensagem pronta!');
+    }
+
+    function exportToCSV() {
+      if (!isAdminAuthenticated()) {
+        openLoginModal();
+        return;
+      }
+      const leads = getLeads();
+      if (leads.length === 0) {
+        showToast('Nao ha dados para exportar.', 'error');
+        return;
+      }
+      const headers = ['Nome', 'Empresa/Marca', 'WhatsApp', 'E-mail', 'Servico', 'Data', 'Horario', 'Status', 'Observacoes'];
+      const rows = leads.map(l => [
+        l.name, l.company, l.whatsapp, l.email, l.service, formatDateBR(l.date), l.time, l.status, l.notes || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(';'));
+
+      const csvContent = '﻿' + [headers.join(';'), ...rows].join('
+');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `clientes-antero-consultoria-${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Base exportada em CSV com sucesso!');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function closeMobileMenu() {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      applySavedLogo();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      document.getElementById('client-date').min = getFutureDate(0);
+      updateHeaderBadge();
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        if (isOpen) closeMobileMenu();
+        else {
+          menuBtn.setAttribute('aria-expanded', 'true');
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        }
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+      const loginForm = document.getElementById('admin-login-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const passInput = document.getElementById('login-password');
+          const errorEl = document.getElementById('login-error');
+          const enteredPass = passInput ? passInput.value : '';
+          const enteredHash = await hashPassword(enteredPass);
+
+          if (!hasConfiguredPassword()) {
+            if (enteredPass.length < 4) {
+              if (errorEl) {
+                errorEl.textContent = 'Crie uma senha com pelo menos 4 caracteres.';
+                errorEl.classList.remove('hidden');
+              }
+              return;
+            }
+            localStorage.setItem(CONFIG.adminPassHashKey, enteredHash);
+            sessionStorage.setItem(CONFIG.adminSessionKey, 'true');
+            closeLoginModal();
+            switchView('crm');
+            showToast('Senha do administrador definida e acesso liberado.');
+            return;
+          }
+
+          const storedHash = localStorage.getItem(CONFIG.adminPassHashKey);
+          if (enteredHash === storedHash) {
+            sessionStorage.setItem(CONFIG.adminSessionKey, 'true');
+            if (errorEl) errorEl.classList.add('hidden');
+            closeLoginModal();
+            switchView('crm');
+            showToast('Acesso do administrador liberado.');
+          } else if (errorEl) {
+            errorEl.textContent = 'Senha incorreta. Tente novamente.';
+            errorEl.classList.remove('hidden');
+          }
+        });
+      }
+
+      const passwordForm = document.getElementById('password-change-form');
+      if (passwordForm) {
+        passwordForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!isAdminAuthenticated()) {
+            closePasswordModal();
+            openLoginModal();
+            return;
+          }
+
+          const currentInput = document.getElementById('current-admin-password');
+          const newInput = document.getElementById('new-admin-password');
+          const confirmInput = document.getElementById('confirm-admin-password');
+
+          const currentPass = currentInput ? currentInput.value : '';
+          const newPass = newInput ? newInput.value : '';
+          const confirmPass = confirmInput ? confirmInput.value : '';
+
+          if (hasConfiguredPassword()) {
+            const currentHash = await hashPassword(currentPass);
+            const storedHash = localStorage.getItem(CONFIG.adminPassHashKey);
+            if (currentHash !== storedHash) {
+              showPasswordFeedback('A senha atual nao confere.', true);
+              return;
+            }
+          }
+
+          if (newPass.length < 4) {
+            showPasswordFeedback('A nova senha deve ter pelo menos 4 caracteres.', true);
+            return;
+          }
+
+          if (newPass !== confirmPass) {
+            showPasswordFeedback('A confirmacao da nova senha nao coincide.', true);
+            return;
+          }
+
+          const newHash = await hashPassword(newPass);
+          localStorage.setItem(CONFIG.adminPassHashKey, newHash);
+          showPasswordFeedback('Senha salva com sucesso.', false);
+          showToast('Senha do administrador atualizada.');
+
+          setTimeout(() => {
+            closePasswordModal();
+          }, 900);
+        });
+      }
+
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach(other => {
+            other.setAttribute('data-open', 'false');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
